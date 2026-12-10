@@ -1,0 +1,45 @@
+ETL & DATA QUALITY REPORT
+=========================
+Input records: 68
+Output records: 68
+Original file changed: No
+Records automatically deleted: 0
+Validation issues: 18
+Possible exact duplicates: 0
+
+Missing values by field:
+year: 0
+source: 0
+project_name: 2
+type_solar_wind: 0
+capacity: 0
+installed_planned: 0
+location: 8
+city: 8
+
+Validation details:
+Record 23: missing location
+Record 23: missing city
+Record 24: missing project_name
+Record 24: missing location
+Record 24: missing city
+Record 29: missing location
+Record 29: missing city
+Record 34: missing location
+Record 34: missing city
+Record 44: missing location
+Record 44: missing city
+Record 45: missing project_name
+Record 45: missing location
+Record 45: missing city
+Record 54: missing location
+Record 54: missing city
+Record 58: missing location
+Record 58: missing city
+
+Possible exact duplicates (record numbers):
+[]
+
+Cleaned CSV: kapsarc_renewables_cleaned.csv
+Cleaned JSON: kapsarc_renewables_cleaned.json
+Database-ready CSV: kapsarc_renewables_db_ready.csv

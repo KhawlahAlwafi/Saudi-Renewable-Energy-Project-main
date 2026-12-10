@@ -1,0 +1,685 @@
+{
+    "total_count": 68,
+    "results": [
+        {
+            "year": "2024",
+            "source": "Ministry of Energy",
+            "project_name": "Rafha",
+            "type_solar_wind": "Solar",
+            "capacity": 20.0,
+            "installed_planned": "Planned",
+            "location": "Northern Borders Province",
+            "city": "Rafha"
+        },
+        {
+            "year": "2025",
+            "source": "Ministry of Energy",
+            "project_name": "Wadi Aldawaser",
+            "type_solar_wind": "Solar",
+            "capacity": 120.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Wadi Aldawaser"
+        },
+        {
+            "year": "2024",
+            "source": "Ministry of Energy",
+            "project_name": "Layla",
+            "type_solar_wind": "Solar",
+            "capacity": 80.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Layla"
+        },
+        {
+            "year": "2026",
+            "source": "Ministry of Energy",
+            "project_name": "Yanbu",
+            "type_solar_wind": "Wind",
+            "capacity": 700.0,
+            "installed_planned": "Planned",
+            "location": "Madinah Province",
+            "city": "Yanbu"
+        },
+        {
+            "year": "2024",
+            "source": "GASTAT",
+            "project_name": "Sudair (PIF)",
+            "type_solar_wind": "Solar",
+            "capacity": 1500.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Sudair"
+        },
+        {
+            "year": "2024",
+            "source": "GASTAT",
+            "project_name": "Alrass",
+            "type_solar_wind": "Solar",
+            "capacity": 700.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Alrass"
+        },
+        {
+            "year": "2025",
+            "source": "GASTAT",
+            "project_name": "Wadi Aldawaser",
+            "type_solar_wind": "Solar",
+            "capacity": 112.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Wadi Aldawaser"
+        },
+        {
+            "year": "2023",
+            "source": "SEC",
+            "project_name": "Rabigh",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": "Makkah Province",
+            "city": "Rabigh"
+        },
+        {
+            "year": "2024",
+            "source": "SEC",
+            "project_name": "Qurayyat",
+            "type_solar_wind": "Solar",
+            "capacity": 200.0,
+            "installed_planned": "Planned",
+            "location": "Al-Jawf Province",
+            "city": "Qurayyat"
+        },
+        {
+            "year": "2024",
+            "source": "SEC",
+            "project_name": "Layla",
+            "type_solar_wind": "Solar",
+            "capacity": 80.0,
+            "installed_planned": "Planned",
+            "location": "Northern Borders Province",
+            "city": "Layla"
+        },
+        {
+            "year": "2025",
+            "source": "SEC",
+            "project_name": "Wadi Aldawaser",
+            "type_solar_wind": "Solar",
+            "capacity": 120.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Wadi ad-Dawasir"
+        },
+        {
+            "year": "2024",
+            "source": "SEC",
+            "project_name": "Saad",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": "Northern Borders Province",
+            "city": "Saad"
+        },
+        {
+            "year": "2022",
+            "source": "Vision2030",
+            "project_name": "Skaka",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Installed",
+            "location": "Al-Jawf Province",
+            "city": "Al Jouf"
+        },
+        {
+            "year": "2024",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Qurayyat",
+            "type_solar_wind": "Solar",
+            "capacity": 200.0,
+            "installed_planned": "Planned",
+            "location": "Al-Jawf Province",
+            "city": "Qurayyat"
+        },
+        {
+            "year": "2024",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Saad",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Saad"
+        },
+        {
+            "year": "2023",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Rabigh",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": "Makkah Province",
+            "city": "Rabigh"
+        },
+        {
+            "year": "2023",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Jeddah",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": "Makkah Province",
+            "city": "Jeddah"
+        },
+        {
+            "year": "2024",
+            "source": "Ministry of Energy",
+            "project_name": "Saad",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Saad"
+        },
+        {
+            "year": "2026",
+            "source": "Ministry of Energy",
+            "project_name": "Alghat",
+            "type_solar_wind": "Wind",
+            "capacity": 600.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "ALGhat"
+        },
+        {
+            "year": "2026",
+            "source": "Ministry of Energy",
+            "project_name": "Waad Alshamal",
+            "type_solar_wind": "Wind",
+            "capacity": 500.0,
+            "installed_planned": "Planned",
+            "location": "Northern Borders Province",
+            "city": "Waad Al Shamal"
+        },
+        {
+            "year": "2025",
+            "source": "Ministry of Energy",
+            "project_name": "Alhenakiyah",
+            "type_solar_wind": "Solar",
+            "capacity": 1100.0,
+            "installed_planned": "Planned",
+            "location": "Madinah Province",
+            "city": "AL Hinakiyah"
+        },
+        {
+            "year": "2026",
+            "source": "Ministry of Energy",
+            "project_name": "Tabarjal",
+            "type_solar_wind": "Solar",
+            "capacity": 400.0,
+            "installed_planned": "Planned",
+            "location": "Al-Jawf Province",
+            "city": "Tubarjal"
+        },
+        {
+            "year": "2023",
+            "source": "Ministry of Energy",
+            "project_name": "Jeddah",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": null,
+            "city": null
+        },
+        {
+            "year": "2019",
+            "source": "WERA",
+            "project_name": null,
+            "type_solar_wind": "Solar + Wind",
+            "capacity": 340.0,
+            "installed_planned": "Installed",
+            "location": null,
+            "city": null
+        },
+        {
+            "year": "2025",
+            "source": "GASTAT",
+            "project_name": "Alhenakiyah",
+            "type_solar_wind": "Solar",
+            "capacity": 1100.0,
+            "installed_planned": "Planned",
+            "location": "Madinah Province",
+            "city": "Alhenakiyah"
+        },
+        {
+            "year": "2023",
+            "source": "GASTAT",
+            "project_name": "Jeddah",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": "Makkah Province",
+            "city": "Jeddah"
+        },
+        {
+            "year": "2023",
+            "source": "GASTAT",
+            "project_name": "Rabigh",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": "Makkah Province",
+            "city": "Rabigh"
+        },
+        {
+            "year": "2021",
+            "source": "GASTAT",
+            "project_name": "Domat al-Jandal",
+            "type_solar_wind": "Wind",
+            "capacity": 400.0,
+            "installed_planned": "Installed",
+            "location": "Al-Jawf Province",
+            "city": "Dumat al-Jandal"
+        },
+        {
+            "year": "2021",
+            "source": "SEC",
+            "project_name": "City Solar Power Plant",
+            "type_solar_wind": "Solar",
+            "capacity": 50.0,
+            "installed_planned": "Planned",
+            "location": null,
+            "city": null
+        },
+        {
+            "year": "2021",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Skaka",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Installed",
+            "location": "Al-Jawf Province",
+            "city": "Sakaka"
+        },
+        {
+            "year": "2024",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Alrass",
+            "type_solar_wind": "Solar",
+            "capacity": 700.0,
+            "installed_planned": "Planned",
+            "location": "Al-Qassim Province",
+            "city": "Ar Rass"
+        },
+        {
+            "year": "2030",
+            "source": "Ministry of Energy",
+            "project_name": "Al Masa'a IPP",
+            "type_solar_wind": "Solar",
+            "capacity": 1000.0,
+            "installed_planned": "Planned",
+            "location": "Hail Province",
+            "city": "Al Masa'a"
+        },
+        {
+            "year": "2027",
+            "source": "Ministry of Energy",
+            "project_name": "Alhenakiyah 2",
+            "type_solar_wind": "Solar",
+            "capacity": 400.0,
+            "installed_planned": "Planned",
+            "location": "Madinah Province",
+            "city": "Al Henakiyah"
+        },
+        {
+            "year": "2027",
+            "source": "Ministry of Energy",
+            "project_name": "Rabigh",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": null,
+            "city": null
+        },
+        {
+            "year": "2025",
+            "source": "SEC",
+            "project_name": "Al Faisaliah Solar Power Plant",
+            "type_solar_wind": "Solar",
+            "capacity": 600.0,
+            "installed_planned": "Planned",
+            "location": "Makkah Province",
+            "city": "Al Faisaliah"
+        },
+        {
+            "year": "2022",
+            "source": "Vision2030",
+            "project_name": "Domat al-Jandal",
+            "type_solar_wind": "Wind",
+            "capacity": 400.0,
+            "installed_planned": "Installed",
+            "location": "Al-Jawf Province",
+            "city": "Al Jouf"
+        },
+        {
+            "year": "2025",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Alshuaibah",
+            "type_solar_wind": "Solar",
+            "capacity": 600.0,
+            "installed_planned": "Planned",
+            "location": "Makkah Province",
+            "city": "Shuaiba"
+        },
+        {
+            "year": "2024",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Rafha",
+            "type_solar_wind": "Solar",
+            "capacity": 20.0,
+            "installed_planned": "Planned",
+            "location": "Northern Borders Province",
+            "city": "Rafha"
+        },
+        {
+            "year": "2030",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Mahad Dahab",
+            "type_solar_wind": "Solar",
+            "capacity": 20.0,
+            "installed_planned": "Planned",
+            "location": "Madinah Province",
+            "city": "Mahad Dahab"
+        },
+        {
+            "year": "2026",
+            "source": "NEOM",
+            "project_name": "NEOM Green Hydrogen Project",
+            "type_solar_wind": "Solar + Wind",
+            "capacity": 4000.0,
+            "installed_planned": "Planned",
+            "location": "Tabuk Province",
+            "city": "Neom"
+        },
+        {
+            "year": "2024",
+            "source": "Ministry of Energy",
+            "project_name": "Alrass",
+            "type_solar_wind": "Solar",
+            "capacity": 700.0,
+            "installed_planned": "Planned",
+            "location": "Al-Qassim Province",
+            "city": "Ar Rass"
+        },
+        {
+            "year": "2027",
+            "source": "Ministry of Energy",
+            "project_name": "Al Sadawi IPP",
+            "type_solar_wind": "Solar",
+            "capacity": 2000.0,
+            "installed_planned": "Planned",
+            "location": "Eastern Province",
+            "city": "Al Sadawi"
+        },
+        {
+            "year": "2021",
+            "source": "Ministry of Energy",
+            "project_name": "Domat al-Jandal",
+            "type_solar_wind": "Wind",
+            "capacity": 400.0,
+            "installed_planned": "Installed",
+            "location": "Al-Jawf Province",
+            "city": "Dumat al-Jandal"
+        },
+        {
+            "year": "2024",
+            "source": "Ministry of Energy",
+            "project_name": "Qurrayat",
+            "type_solar_wind": "Solar",
+            "capacity": 200.0,
+            "installed_planned": "Planned",
+            "location": null,
+            "city": null
+        },
+        {
+            "year": "2020",
+            "source": "WERA",
+            "project_name": null,
+            "type_solar_wind": "Solar + Wind",
+            "capacity": 340.0,
+            "installed_planned": "Installed",
+            "location": null,
+            "city": null
+        },
+        {
+            "year": "2026",
+            "source": "GASTAT",
+            "project_name": "Waad Alshamal",
+            "type_solar_wind": "Wind",
+            "capacity": 500.0,
+            "installed_planned": "Planned",
+            "location": "Northern Borders Province",
+            "city": "Waad Al Shamal"
+        },
+        {
+            "year": "2026",
+            "source": "GASTAT",
+            "project_name": "Alghat",
+            "type_solar_wind": "Wind",
+            "capacity": 600.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "ALGhat"
+        },
+        {
+            "year": "2026",
+            "source": "GASTAT",
+            "project_name": "Yanbu",
+            "type_solar_wind": "Wind",
+            "capacity": 700.0,
+            "installed_planned": "Planned",
+            "location": "Madinah Province",
+            "city": "Yanbu"
+        },
+        {
+            "year": "2026",
+            "source": "GASTAT",
+            "project_name": "Tabarjal",
+            "type_solar_wind": "Solar",
+            "capacity": 400.0,
+            "installed_planned": "Planned",
+            "location": "Al-Jawf Province",
+            "city": "Tabarjal"
+        },
+        {
+            "year": "2026",
+            "source": "GASTAT",
+            "project_name": "Alkahfah (PIF)",
+            "type_solar_wind": "Solar",
+            "capacity": 1425.0,
+            "installed_planned": "Planned",
+            "location": "Hail Province",
+            "city": "Alkahfah"
+        },
+        {
+            "year": "2026",
+            "source": "GASTAT",
+            "project_name": "Alrass (PIF)",
+            "type_solar_wind": "Solar",
+            "capacity": 2000.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Ar Rass"
+        },
+        {
+            "year": "2024",
+            "source": "GASTAT",
+            "project_name": "Layla",
+            "type_solar_wind": "Solar",
+            "capacity": 91.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Layla"
+        },
+        {
+            "year": "2024",
+            "source": "SEC",
+            "project_name": "Rafha",
+            "type_solar_wind": "Solar",
+            "capacity": 20.0,
+            "installed_planned": "Planned",
+            "location": "Northern Borders Province",
+            "city": "Rafha"
+        },
+        {
+            "year": "2021",
+            "source": "Vision2030",
+            "project_name": "17 renewable energy projects are under development",
+            "type_solar_wind": "Solar + Wind",
+            "capacity": 13760.0,
+            "installed_planned": "Planned",
+            "location": null,
+            "city": null
+        },
+        {
+            "year": "2025",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Madinah",
+            "type_solar_wind": "Solar",
+            "capacity": 50.0,
+            "installed_planned": "Planned",
+            "location": "Madinah Province",
+            "city": "Madinah"
+        },
+        {
+            "year": "2025",
+            "source": "Ministry of Energy",
+            "project_name": "Madinah",
+            "type_solar_wind": "Solar",
+            "capacity": 50.0,
+            "installed_planned": "Planned",
+            "location": "Madinah Province",
+            "city": "Madinah"
+        },
+        {
+            "year": "2021",
+            "source": "Ministry of Energy",
+            "project_name": "Skaka",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Installed",
+            "location": "Al-Jawf Province",
+            "city": "Skaka"
+        },
+        {
+            "year": "2025",
+            "source": "Ministry of Energy",
+            "project_name": "Alshuaibah",
+            "type_solar_wind": "Solar",
+            "capacity": 600.0,
+            "installed_planned": "Planned",
+            "location": null,
+            "city": null
+        },
+        {
+            "year": "2026",
+            "source": "GASTAT",
+            "project_name": "Saad (PIF)",
+            "type_solar_wind": "Solar",
+            "capacity": 1125.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Saad"
+        },
+        {
+            "year": "2025",
+            "source": "GASTAT",
+            "project_name": "Alshuaibah (PIF)",
+            "type_solar_wind": "Solar",
+            "capacity": 2060.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Alshuaibah"
+        },
+        {
+            "year": "2024",
+            "source": "GASTAT",
+            "project_name": "Saad",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Saad"
+        },
+        {
+            "year": "2025",
+            "source": "GASTAT",
+            "project_name": "Alshuaibah",
+            "type_solar_wind": "Solar",
+            "capacity": 600.0,
+            "installed_planned": "Planned",
+            "location": "Makkah Province",
+            "city": "Alshuaibah"
+        },
+        {
+            "year": "2021",
+            "source": "GASTAT",
+            "project_name": "Skaka",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Installed",
+            "location": "Al-Jawf Province",
+            "city": "Skaka"
+        },
+        {
+            "year": "2023",
+            "source": "SEC",
+            "project_name": "Jeddah",
+            "type_solar_wind": "Solar",
+            "capacity": 300.0,
+            "installed_planned": "Planned",
+            "location": "Makkah Province",
+            "city": "Jeddah"
+        },
+        {
+            "year": "2024",
+            "source": "SEC",
+            "project_name": "Alrass",
+            "type_solar_wind": "Solar",
+            "capacity": 700.0,
+            "installed_planned": "Planned",
+            "location": "Al-Qassim Province",
+            "city": "Ar Rass"
+        },
+        {
+            "year": "2021",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Domat al-Jandal",
+            "type_solar_wind": "Wind",
+            "capacity": 400.0,
+            "installed_planned": "Installed",
+            "location": "Al-Jawf Province",
+            "city": "Dumat al-Jandal"
+        },
+        {
+            "year": "2025",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Wadi Aldawaser",
+            "type_solar_wind": "Solar",
+            "capacity": 120.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Wadi Aldawaser"
+        },
+        {
+            "year": "2024",
+            "source": "Ministry of Investment of Saudi Arabia",
+            "project_name": "Layla",
+            "type_solar_wind": "Solar",
+            "capacity": 80.0,
+            "installed_planned": "Planned",
+            "location": "Riyadh Province",
+            "city": "Layla"
+        }
+    ]
+}

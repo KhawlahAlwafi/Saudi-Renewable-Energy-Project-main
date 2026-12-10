@@ -1,0 +1,76 @@
+{
+    "type": "Feature",
+    "geometry": {
+        "type": "Point",
+        "coordinates": [
+            39.91,
+            29.955,
+            685.2
+        ]
+    },
+    "properties": {
+        "parameter": {
+            "ALLSKY_SFC_SW_DWN": {
+                "20261202": -999.0,
+                "20261203": -999.0,
+                "20261204": -999.0,
+                "20261205": -999.0,
+                "20261206": -999.0,
+                "20261207": -999.0,
+                "20261208": -999.0
+            },
+            "T2M": {
+                "20261202": 15.05,
+                "20261203": 13.31,
+                "20261204": 13.11,
+                "20261205": 12.82,
+                "20261206": 11.5,
+                "20261207": 10.39,
+                "20261208": 7.58
+            },
+            "WS2M": {
+                "20261202": 2.07,
+                "20261203": 2.58,
+                "20261204": 1.21,
+                "20261205": 2.13,
+                "20261206": 1.39,
+                "20261207": 2.14,
+                "20261208": 3.91
+            }
+        }
+    },
+    "header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+            "version": "v2.10.5",
+            "name": "POWER Daily API"
+        },
+        "sources": [
+            "GEOSIT",
+            "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20261202",
+        "end": "20261208"
+    },
+    "messages": [],
+    "parameters": {
+        "ALLSKY_SFC_SW_DWN": {
+            "units": "kW-hr/m^2/day",
+            "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "T2M": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters"
+        },
+        "WS2M": {
+            "units": "m/s",
+            "longname": "Wind Speed at 2 Meters"
+        }
+    },
+    "times": {
+        "data": 0.097,
+        "process": 0.01
+    }
+}

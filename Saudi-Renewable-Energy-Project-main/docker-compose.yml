@@ -1,0 +1,96 @@
+
+services:
+  collector:
+    build: .
+    container_name: renewable-energy-collector
+    profiles: ["manual"]
+    volumes:
+      - ./data_sources:/app/data_sources
+    restart: "no"
+
+  postgres:
+    image: postgres:16
+    container_name: renewable-energy-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  schema-init:
+    image: postgres:16
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./database/schema.sql:/schema.sql:ro
+    command: ["psql", "-v", "ON_ERROR_STOP=1", "-f", "/schema.sql"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  websocket:
+    build: .
+    container_name: renewable-energy-websocket
+    command: ["python", "websocket_server.py"]
+    environment:
+      WEBSOCKET_HOST: "0.0.0.0"
+      WEBSOCKET_PORT: "8765"
+    restart: unless-stopped
+
+  consumer:
+    build: .
+    container_name: renewable-energy-consumer
+    command: ["python", "websocket_consumer.py"]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      WEBSOCKET_URL: ws://websocket:8765
+    depends_on:
+      schema-init:
+        condition: service_completed_successfully
+      websocket:
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; import sys; sys.exit(0 if Path('/tmp/consumer.ready').is_file() else 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  scheduler:
+    build: .
+    container_name: renewable-energy-scheduler
+    command: ["python", "scheduler.py", "--interval-seconds", "3600"]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      WEBSOCKET_URL: ws://websocket:8765
+    volumes:
+      - ./data_sources:/app/data_sources
+    depends_on:
+      consumer:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
