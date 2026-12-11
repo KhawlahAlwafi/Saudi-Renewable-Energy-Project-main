@@ -325,38 +325,64 @@ PROCESSORS = {
 }
 
 
+
 def process_kapsarc(cur, raw_id, location_id, payload):
     records = payload.get("results", [])
 
     if not isinstance(records, list):
         raise ValueError("KAPSARC payload must contain a results list")
 
+    valid_types = {"Solar", "Wind", "Solar + Wind"}
+    valid_statuses = {"Installed", "Planned"}
+
     for record in records:
         if not isinstance(record, dict):
             raise ValueError("Invalid KAPSARC record")
 
+        # Clean text values without inventing missing information.
+        def clean_text(value):
+            if value is None:
+                return None
+            if not isinstance(value, str):
+                raise ValueError("Expected a text value")
+            value = value.strip()
+            return value or None
+
+        # Validate year strictly.
         year_value = record.get("year")
 
+        if isinstance(year_value, bool):
+            raise ValueError(f"Invalid KAPSARC year: {year_value}")
+
         try:
-            year = int(year_value)
+            year_text = str(year_value).strip()
+            year = int(year_text)
+
+            if year_text != str(year):
+                raise ValueError
+
         except (TypeError, ValueError):
             raise ValueError(f"Invalid KAPSARC year: {year_value}")
 
         if not 1900 <= year <= 2100:
             raise ValueError(f"Invalid KAPSARC year: {year_value}")
 
-        source = record.get("source")
-        project_name = record.get("project_name")
-        energy_type = record.get("type_solar_wind")
+        source = clean_text(record.get("source"))
+        project_name = clean_text(record.get("project_name"))
+        energy_type = clean_text(record.get("type_solar_wind"))
+        status = clean_text(record.get("installed_planned"))
+        region = clean_text(record.get("location"))
+        city = clean_text(record.get("city"))
+
         capacity = clean_number(record.get("capacity"))
-        status = record.get("installed_planned")
-        region = record.get("location")
-        city = record.get("city")
 
-        if not source or energy_type not in ("Solar", "Wind", "Solar + Wind"):
-            raise ValueError("Invalid KAPSARC source or energy type")
+        if not source:
+            raise ValueError("Missing KAPSARC source")
 
-        if status not in ("Installed", "Planned"):
+        if energy_type not in valid_types:
+            raise ValueError(f"Invalid KAPSARC energy type: {energy_type}")
+
+        if status not in valid_statuses:
             raise ValueError(f"Invalid KAPSARC status: {status}")
 
         if capacity is None or capacity <= 0:
@@ -379,12 +405,12 @@ def process_kapsarc(cur, raw_id, location_id, payload):
                 raw_id,
                 year,
                 source,
-                project_name or None,
+                project_name,
                 energy_type,
                 capacity,
                 status,
-                region or None,
-                city or None,
+                region,
+                city,
             ),
         )
 

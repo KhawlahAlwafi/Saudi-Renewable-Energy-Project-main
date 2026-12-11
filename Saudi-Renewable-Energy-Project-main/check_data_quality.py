@@ -38,6 +38,7 @@ def find_null_paths(data, path="root"):
     return paths
 
 
+
 def get_latest_files():
     latest_files = {}
 
@@ -50,16 +51,32 @@ def get_latest_files():
         dataset = match.group("dataset")
         timestamp = match.group("timestamp")
 
+        # Extract location from the dataset name
+        if dataset.startswith("Dumat_Al_Jandal_"):
+            location = "Dumat_Al_Jandal"
+            dataset_name = dataset[len("Dumat_Al_Jandal_"):]
+
+        elif dataset.startswith("Sakaka_"):
+            location = "Sakaka"
+            dataset_name = dataset[len("Sakaka_"):]
+
+        else:
+            continue
+
+        # Keep the latest file for each location and dataset
+        key = (location, dataset_name)
+
         if (
-            dataset not in latest_files
-            or timestamp > latest_files[dataset][0]
+            key not in latest_files
+            or timestamp > latest_files[key][0]
         ):
-            latest_files[dataset] = (timestamp, filename)
+            latest_files[key] = (timestamp, filename)
 
     return [
         filename
         for timestamp, filename in sorted(latest_files.values())
     ]
+
 
 
 def check_file(filename):

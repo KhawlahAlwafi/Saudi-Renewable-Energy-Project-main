@@ -125,67 +125,73 @@ The collected files include:
 
 The KAPSARC dataset is stored separately as `kapsarc_renewables.json`.
 
-### 5. Data Update Mechanism
+### 5. Data Collection and Update Mechanism
 
-The Python Collector uses dynamic date parameters for Satellite Radiation and NASA POWER data.
+The project uses a Python-based collector to retrieve environmental data from four API sources for Sakaka and Dumat Al-Jandal.
 
-- Weather and Air Quality APIs retrieve a rolling two-day forecast whenever the collector runs.
-- Satellite Radiation data is requested for a date two days before the current date.
-- NASA POWER retrieves a rolling seven-day period ending two days before the current date.
-- KAPSARC data is currently stored as a collected JSON dataset and is not automatically refreshed by the collector.
+The automated scheduler is configured to execute the collection pipeline every hour (3600 seconds).
 
-**Note:** The collector currently runs when manually executed. Automatic hourly scheduling is a planned integration task and has not yet been configured.
+The collection process includes:
+- Retrieving two-day weather forecasts from Open-Meteo.
+- Retrieving air quality forecasts from Open-Meteo.
+- Retrieving satellite radiation data at its native temporal resolution.
+- Retrieving daily meteorological and solar data from NASA POWER.
+- Streaming the static KAPSARC renewable energy dataset through the WebSocket pipeline.
 
-### 6. Docker Containerization
+The KAPSARC dataset contains 68 project records. Each record is transmitted as an individual WebSocket message.
 
-Docker was used to package the Python Collector and its dependencies.
+### 6. Docker Containerization and Services
 
-Project Docker files:
+Docker and Docker Compose are used to containerize and orchestrate the project components.
 
-- `Dockerfile`
-- `docker-compose.yml`
-- `requirements.txt`
+The Docker Compose configuration includes the following services:
 
-Docker Compose is used to build and run the Collector service.
+- **PostgreSQL:** Stores raw and processed project data.
+- **Schema Init:** Initializes the database tables using `database/schema.sql`.
+- **WebSocket Server:** Receives and relays messages between the producer and consumer.
+- **Consumer:** Receives WebSocket messages and inserts raw payloads into PostgreSQL.
+- **Scheduler:** Runs the collection and processing workflow every hour.
+- **Collector:** Provides a manually executable collection service.
 
-A volume mapping connects the local `data_sources` directory to `/app/data_sources` inside the container, allowing collected JSON files to remain accessible on the host machine.
+The Docker image includes the Python dependencies, application scripts, database schema, and the KAPSARC static dataset.
 
-### 7. API Testing Results
+### 7. Automated Data Ingestion
 
-All four API collection functions were tested successfully for both locations.
+The scheduler coordinates the collection and ingestion pipeline.
 
-| API | Sakaka | Dumat Al-Jandal |
-|---|---|---|
-| Weather API | Successful | Successful |
-| Satellite Radiation API | Successful | Successful |
-| Air Quality API | Successful | Successful |
-| NASA POWER API | Successful | Successful |
+The workflow is:
 
-The tests confirmed that the APIs returned data successfully and the Collector saved the responses as JSON files.
+1. Execute the API collector.
+2. Identify the latest collected JSON files.
+3. Launch the WebSocket producer.
+4. Transmit dynamic API datasets and KAPSARC records.
+5. Verify that the expected messages have been stored in the raw database table.
+6. Execute the data processing script to validate and transform pending records.
 
-Additional testing confirmed that:
+The scheduler is configured with an hourly interval of 3600 seconds.
 
-- The Docker image builds successfully.
-- The Collector runs successfully inside Docker.
-- Docker Compose runs the Collector successfully.
-- The WebSocket Producer file and its required library are included in the Docker image.
+### 8. WebSocket Data Streaming
 
-### 8. WebSocket Producer
+The project implements a WebSocket-based streaming pipeline.
 
-A Python WebSocket Producer was developed to read the collected JSON files and send them to a WebSocket Server.
+The main components are:
 
-- **Protocol:** WebSocket
-- **Proposed Server Address:** `ws://localhost:8765`
-- **Message Format:** JSON
-- **Producer File:** `websocket_producer.py`
+- **Producer:** Reads collected JSON files and the packaged KAPSARC dataset.
+- **WebSocket Server:** Receives messages from the producer and relays them to connected consumers.
+- **Consumer:** Receives JSON messages and forwards them to the ingestion logic.
+- **Ingestion Module:** Calculates payload hashes and inserts raw records into PostgreSQL while preventing duplicate ingestion.
 
-The Producer code has been prepared and checked. Actual message transmission is pending the availability of the receiving WebSocket Server.
+For KAPSARC, the producer sends the 68 project records individually rather than transmitting the entire dataset as one message.
 
 ### 9. Conclusion
 
-The data collection component has been implemented and tested for the selected locations. The project currently supports weather, satellite radiation, air quality, NASA POWER, and KAPSARC data collection.
+The project integrates multiple environmental and renewable energy data sources for Sakaka and Dumat Al-Jandal.
 
-Docker and Docker Compose have also been configured and tested. Further integration work includes connecting the WebSocket Producer to the receiving server and implementing automated data ingestion.
+The implementation includes API collection, Docker containerization, WebSocket-based data streaming, PostgreSQL storage, automated hourly orchestration, and data transformation.
+
+The KAPSARC dataset is included in the Docker image and transmitted through the WebSocket pipeline as individual records.
+
+Further verification is required through end-to-end execution tests to confirm that all expected records are successfully ingested and processed.
 
 ### 10. Data Quality Assessment
 
