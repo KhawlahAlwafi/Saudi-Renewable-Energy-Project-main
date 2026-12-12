@@ -3,6 +3,9 @@ import requests
 import json
 import os
 from datetime import date, timedelta, datetime
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
 # Folder for collected data
 DATA_FOLDER = "data_sources"
 os.makedirs(DATA_FOLDER, exist_ok=True)
@@ -18,6 +21,23 @@ LOCATIONS = {
         "longitude": 39.909946
     }
 }
+
+# Configure API retry mechanism
+retry_strategy = Retry(
+    total=3,
+    connect=3,
+    read=3,
+    backoff_factor=2,
+    status_forcelist=[429, 500, 502, 503, 504],
+    allowed_methods=["GET"],
+    respect_retry_after_header=True
+)
+
+session = requests.Session()
+
+adapter = HTTPAdapter(max_retries=retry_strategy)
+
+session.mount("https://", adapter)
 
 
 # Collect weather data
@@ -37,7 +57,7 @@ def collect_weather(location_name, coordinates):
         "timezone": "Asia/Riyadh"
     }
 
-    response = requests.get(url, params=params, timeout=30)
+    response = session.get(url, params=params, timeout=30)
     response.raise_for_status()
     return response.json()
 
@@ -66,7 +86,7 @@ def collect_satellite(location_name, coordinates):
 "end_date": (date.today() - timedelta(days=2)).isoformat()
     }
 
-    response = requests.get(url, params=params, timeout=30)
+    response = session.get(url, params=params, timeout=30)
     response.raise_for_status()
     return response.json()
 
@@ -87,7 +107,7 @@ def collect_air_quality(location_name, coordinates):
         "timezone": "Asia/Riyadh"
     }
 
-    response = requests.get(url, params=params, timeout=30)
+    response = session.get(url, params=params, timeout=30)
     response.raise_for_status()
     return response.json()
 
@@ -110,7 +130,7 @@ def collect_nasa_power(location_name, coordinates):
         "time-standard": "UTC"
     }
 
-    response = requests.get(url, params=params, timeout=60)
+    response = session.get(url, params=params, timeout=60)
     response.raise_for_status()
     return response.json()
 

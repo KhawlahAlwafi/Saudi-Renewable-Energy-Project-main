@@ -151,6 +151,7 @@ def ingest_message(message):
         connection.close()
 
 
+
 # Select the latest collected file for each dataset
 def get_latest_files():
 
@@ -161,9 +162,7 @@ def get_latest_files():
         if not file_path.is_file():
             continue
 
-        match = FILE_PATTERN.fullmatch(
-            file_path.name
-        )
+        match = FILE_PATTERN.fullmatch(file_path.name)
 
         if match is None:
             continue
@@ -184,7 +183,6 @@ def get_latest_files():
             key not in latest_files
             or selection_key > latest_files[key][0]
         ):
-
             latest_files[key] = (
                 selection_key,
                 file_path
@@ -195,15 +193,28 @@ def get_latest_files():
         for item in latest_files.values()
     ]
 
-    kapsarc_file = (
+    static_kapsarc_file = (
+        PROJECT_ROOT
+        / "static_data"
+        / "kapsarc_renewables.json"
+    )
+
+    local_kapsarc_file = (
         DATA_FOLDER
         / "kapsarc_renewables.json"
+    )
+
+    kapsarc_file = (
+        static_kapsarc_file
+        if static_kapsarc_file.is_file()
+        else local_kapsarc_file
     )
 
     if kapsarc_file.is_file():
         selected_files.append(kapsarc_file)
 
     return sorted(selected_files)
+
 
 
 # Test ingestion using existing JSON files
