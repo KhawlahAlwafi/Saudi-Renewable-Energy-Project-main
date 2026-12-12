@@ -7,7 +7,7 @@ End-to-end data engineering pipeline for Vision 2030 solar and wind sites (Sakak
 | 1 | Data generation and source containerization: API collector and KAPSARC static dataset streamed over WebSocket | `collector.py`, `websocket_server.py`, `websocket_producer.py`, `websocket_consumer.py`, `Dockerfile`, `docker-compose.yml`, `data_sources_documentation.md` |
 | 2 | Relational schema (12 tables, foreign keys) and ER diagram | `database/schema.sql`, `database/renewable_energy_erd.png`, `database/generate_erd.py` |
 | 3 | Automated hourly ingestion into `raw_data` | `scheduler.py`, `ingestion.py` |
-| 4 | ETL: JSON flattening, validation, FK normalisation, idempotent upserts, data-quality flags, matched-window MBE | `process_raw_data.py`, `quality_rules.py`, `database/analytics_views.sql`, `REVIEW_FIXES.md` |
+| 4 | ETL: JSON flattening, Pandera schema validation (field ranges + table contracts), FK normalisation, idempotent upserts, data-quality flags, matched-window MBE | `process_raw_data.py`, `quality_rules.py`, `database/analytics_views.sql`, `REVIEW_FIXES.md` |
 | 5 | Interactive Streamlit dashboard (4 pages, live refresh, multiple filters) | `dashboard/` (see `dashboard/README.md`) |
 
 ## Quick start

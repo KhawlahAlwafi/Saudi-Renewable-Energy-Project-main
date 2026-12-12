@@ -2,3 +2,5 @@ requests
 websockets
 psycopg2-binary
 python-dotenv
+pandas>=2.0
+pandera>=0.24

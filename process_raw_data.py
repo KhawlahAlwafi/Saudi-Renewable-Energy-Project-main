@@ -6,6 +6,7 @@ from database.connection import get_connection
 from quality_rules import (
     FlagCollector,
     check_irradiance_consistency,
+    enforce_table_schema,
     save_flags,
 )
 
@@ -208,6 +209,7 @@ def process_weather_model(cur, ctx, model, payload, issued_at, gti_config_id):
 
     flags = FlagCollector(ctx["raw_id"], ctx["location_id"], "weather_data")
     times = []
+    rows = []
 
     for i in range(count):
         t = parse_timestamp(hourly["time"][i], offset, tz_name)
@@ -259,6 +261,7 @@ def process_weather_model(cur, ctx, model, payload, issued_at, gti_config_id):
             flags, t, ghi, direct, diffuse,
             ctx["latitude"], ctx["longitude"], period_start, model
         )
+        rows.append(row)
 
         cur.execute(
             """
@@ -322,6 +325,8 @@ def process_weather_model(cur, ctx, model, payload, issued_at, gti_config_id):
             (ctx["location_id"], model, min(times), max(times)),
         )
 
+    # Pandera contract: raises (and rolls back the payload) on bad rows.
+    enforce_table_schema("weather_data", rows)
     save_flags(cur, flags)
 
     return count
@@ -339,6 +344,7 @@ def process_air_quality(cur, ctx):
 
     flags = FlagCollector(ctx["raw_id"], ctx["location_id"], "air_quality")
     times = []
+    rows = []
 
     for i in range(count):
         t = parse_timestamp(hourly["time"][i], offset, tz_name)
@@ -377,10 +383,16 @@ def process_air_quality(cur, ctx):
                 values["pm10"], values["pm2_5"], values["dust"],
             ),
         )
+        rows.append({
+            "location_id": ctx["location_id"], "raw_id": ctx["raw_id"],
+            "observation_time": t, "pm10_ugm3": values["pm10"],
+            "pm2_5_ugm3": values["pm2_5"], "dust_ugm3": values["dust"],
+        })
 
     if times:
         clear_old_flags(cur, "air_quality", ctx["location_id"],
                         min(times), max(times))
+    enforce_table_schema("air_quality", rows)
     save_flags(cur, flags)
 
     return count
@@ -431,6 +443,7 @@ def process_satellite(cur, ctx):
         ctx["raw_id"], ctx["location_id"], "satellite_radiation"
     )
     times = []
+    sat_rows = []
 
     for i in range(count):
         t = parse_timestamp(hourly["time"][i], offset, tz_name)
@@ -450,6 +463,23 @@ def process_satellite(cur, ctx):
             flags, t, ghi, direct, diffuse,
             ctx["latitude"], ctx["longitude"], period_start
         )
+
+        dni = rng("direct_normal_irradiance", "dni")
+        gti = rng("global_tilted_irradiance", "gti")
+        ghi_instant = rng("shortwave_radiation_instant", "ghi")
+
+        sat_rows.append({
+            "location_id": ctx["location_id"], "raw_id": ctx["raw_id"],
+            "observation_time": t, "avg_period_start": period_start,
+            "shortwave_radiation_wm2": ghi, "direct_radiation_wm2": direct,
+            "diffuse_radiation_wm2": diffuse,
+            "direct_normal_irradiance_wm2": dni,
+            "global_tilted_irradiance_wm2": gti,
+            "shortwave_radiation_instant_wm2": ghi_instant,
+            "tilt_deg": fixed_config["tilt"],
+            "azimuth_deg": fixed_config["azimuth"],
+            "interval_minutes": interval,
+        })
 
         cur.execute(
             """
@@ -491,10 +521,7 @@ def process_satellite(cur, ctx):
             """,
             (
                 ctx["location_id"], ctx["raw_id"], t, period_start,
-                ghi, direct, diffuse,
-                rng("direct_normal_irradiance", "dni"),
-                rng("global_tilted_irradiance", "gti"),
-                rng("shortwave_radiation_instant", "ghi"),
+                ghi, direct, diffuse, dni, gti, ghi_instant,
                 fixed_config["tilt"], fixed_config["azimuth"], interval,
             ),
         )
@@ -506,6 +533,7 @@ def process_satellite(cur, ctx):
     if times:
         clear_old_flags(cur, "satellite_radiation", ctx["location_id"],
                         min(times), max(times))
+    enforce_table_schema("satellite_radiation", sat_rows)
     save_flags(cur, flags)
 
     return rows
@@ -514,6 +542,7 @@ def process_satellite(cur, ctx):
 def process_tilted_configs(cur, ctx, configurations, offset, tz_name, flags):
     payload = ctx["payload"]
     rows = 0
+    tilted_rows = []
 
     for config in configurations:
         config_id = get_config_id(cur, config["config_name"])
@@ -570,7 +599,17 @@ def process_tilted_configs(cur, ctx, configurations, offset, tz_name, flags):
                     gti, gti_instant,
                 ),
             )
+            tilted_rows.append({
+                "location_id": ctx["location_id"], "raw_id": ctx["raw_id"],
+                "config_id": config_id, "observation_time": t,
+                "avg_period_start": t - timedelta(minutes=interval),
+                "interval_minutes": interval,
+                "global_tilted_irradiance_wm2": gti,
+                "global_tilted_irradiance_instant_wm2": gti_instant,
+            })
             rows += 1
+
+    enforce_table_schema("tilted_irradiance", tilted_rows)
 
     return rows
 
@@ -619,10 +658,30 @@ def process_nasa_power_hourly(cur, ctx, parameters):
     flags = FlagCollector(ctx["raw_id"], ctx["location_id"], "nasa_power_hourly")
     keys = sorted(set().union(*(v.keys() for v in parameters.values())))
     times = []
+    rows = []
 
     for key in keys:
         t = datetime.strptime(key, "%Y%m%d%H").replace(tzinfo=timezone.utc)
         times.append(t)
+
+        row = {
+            "location_id": ctx["location_id"],
+            "raw_id": ctx["raw_id"],
+            "observation_time": t,
+            "allsky_sfc_sw_dwn_wm2": nasa_value(
+                flags, parameters, "ALLSKY_SFC_SW_DWN", key, "ghi", t),
+            "allsky_sfc_sw_dni_wm2": nasa_value(
+                flags, parameters, "ALLSKY_SFC_SW_DNI", key, "dni", t),
+            "allsky_sfc_sw_diff_wm2": nasa_value(
+                flags, parameters, "ALLSKY_SFC_SW_DIFF", key, "diffuse", t),
+            "t2m_c": nasa_value(
+                flags, parameters, "T2M", key, "temperature_c", t),
+            "ws10m_ms": nasa_value(
+                flags, parameters, "WS10M", key, "wind_ms", t),
+            "ws50m_ms": nasa_value(
+                flags, parameters, "WS50M", key, "wind_ms", t),
+        }
+        rows.append(row)
 
         cur.execute(
             """
@@ -631,7 +690,12 @@ def process_nasa_power_hourly(cur, ctx, parameters):
                 allsky_sfc_sw_dwn_wm2, allsky_sfc_sw_dni_wm2,
                 allsky_sfc_sw_diff_wm2, t2m_c, ws10m_ms, ws50m_ms
             )
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            VALUES (
+                %(location_id)s, %(raw_id)s, %(observation_time)s,
+                %(allsky_sfc_sw_dwn_wm2)s, %(allsky_sfc_sw_dni_wm2)s,
+                %(allsky_sfc_sw_diff_wm2)s, %(t2m_c)s, %(ws10m_ms)s,
+                %(ws50m_ms)s
+            )
             ON CONFLICT (location_id, observation_time)
             DO UPDATE SET
                 raw_id = EXCLUDED.raw_id,
@@ -642,21 +706,13 @@ def process_nasa_power_hourly(cur, ctx, parameters):
                 ws10m_ms = EXCLUDED.ws10m_ms,
                 ws50m_ms = EXCLUDED.ws50m_ms
             """,
-            (
-                ctx["location_id"], ctx["raw_id"], t,
-                nasa_value(flags, parameters, "ALLSKY_SFC_SW_DWN", key, "ghi", t),
-                nasa_value(flags, parameters, "ALLSKY_SFC_SW_DNI", key, "dni", t),
-                nasa_value(flags, parameters, "ALLSKY_SFC_SW_DIFF", key,
-                           "diffuse", t),
-                nasa_value(flags, parameters, "T2M", key, "temperature_c", t),
-                nasa_value(flags, parameters, "WS10M", key, "wind_ms", t),
-                nasa_value(flags, parameters, "WS50M", key, "wind_ms", t),
-            ),
+            row,
         )
 
     if times:
         clear_old_flags(cur, "nasa_power_hourly", ctx["location_id"],
                         min(times), max(times))
+    enforce_table_schema("nasa_power_hourly", rows)
     save_flags(cur, flags)
 
     return len(keys)
@@ -753,6 +809,7 @@ def process_kapsarc(cur, ctx):
 
     valid_types = {"Solar", "Wind", "Solar + Wind"}
     valid_statuses = {"Installed", "Planned"}
+    rows = []
 
     for record in records:
         if not isinstance(record, dict):
@@ -820,6 +877,14 @@ def process_kapsarc(cur, ctx):
                 energy_type, capacity, status, city,
             ),
         )
+        rows.append({
+            "raw_id": ctx["raw_id"], "region_id": region_id, "year": year,
+            "source": source, "project_name": project_name,
+            "energy_type": energy_type, "capacity_mw": capacity,
+            "project_status": status, "city": city,
+        })
+
+    enforce_table_schema("renewable_projects", rows)
 
     return len(records)
 
